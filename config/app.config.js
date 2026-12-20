@@ -10,7 +10,7 @@ export default {
   appJsonVersion: '1.1',
   author: 'luluvip',
   microAppId: 'luluvip-navidrome',
-  version: '1.0.0',
+  version: '1.0.1',
   entry: 'main.js',
   icon: 'icon.png',
   debug: false,
