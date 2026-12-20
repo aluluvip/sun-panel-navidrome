@@ -1,0 +1,77 @@
+{
+  "appJsonVersion": "1.1",
+  "author": "luluvip",
+  "version": "1.0.0",
+  "entry": "main.js",
+  "icon": "icon.png",
+  "debug": false,
+  "appInfo": {
+    "appName": "$t:APP_NAME",
+    "description": "$t:APP_DESCRIPTION",
+    "networkDescription": "$t:NETWORK_DESCRIPTION"
+  },
+  "locales": {
+    "zh-CN": "zh-CN.json",
+    "en-US": "en-US.json"
+  },
+  "defaultLocale": "zh-CN",
+  "permissions": [
+    "dataNode",
+    "network"
+  ],
+  "networkDomains": [
+    "*"
+  ],
+  "dataNodes": {
+    "navidrome": {
+      "scope": "user",
+      "isPublic": false
+    }
+  },
+  "microAppId": "luluvip-navidrome",
+  "apiVersion": "1.0.19",
+  "components": {
+    "pages": {
+      "navidrome-config": {
+        "type": "config",
+        "background": "linear-gradient(155deg, #eef4ff 0%, #f5f0ff 52%, #edf8fb 100%)",
+        "backgroundDark": "linear-gradient(155deg, #0d1220 0%, #151428 52%, #0e1a24 100%)",
+        "headerTextColor": "#171c28",
+        "headerTextColorDark": "#f3f6ff",
+        "width": 680,
+        "height": 680,
+        "resize": true
+      },
+      "navidrome-main": {
+        "type": "main",
+        "background": "#0b0e17",
+        "backgroundDark": "#0b0e17",
+        "headerTextColor": "#f3f6ff",
+        "headerTextColorDark": "#f3f6ff",
+        "width": 1080,
+        "height": 700,
+        "showFullscreenBtn": true,
+        "resize": true
+      }
+    },
+    "widgets": {
+      "navidrome-widget": {
+        "configComponentName": "navidrome-config",
+        "size": [
+          "1x1",
+          "1x2",
+          "2x1",
+          "2x2",
+          "2x4",
+          "4x4",
+          "1xfull"
+        ],
+        "background": "",
+        "isModifyBackground": true,
+        "widgetName": "$t:WIDGET_NAME",
+        "widgetDescription": "$t:WIDGET_DESCRIPTION",
+        "sort": 10
+      }
+    }
+  }
+}

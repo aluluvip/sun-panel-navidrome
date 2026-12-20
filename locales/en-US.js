@@ -1,0 +1,130 @@
+/* eslint-disable semi */
+/**
+ * English Language Pack
+ */
+
+export default {
+  // App Metadata
+  APP_NAME: 'Navidrome Music',
+  APP_DESCRIPTION: 'Liquid Glass Navidrome music player with live synced lyrics, cover ambient glow, and responsive widgets',
+  NETWORK_DESCRIPTION: 'Connects only to the user-configured self-hosted Navidrome / OpenSubsonic server; no third-party tracking',
+
+  // Widget Metadata
+  WIDGET_NAME: 'Navidrome Liquid Music',
+  WIDGET_DESCRIPTION: 'Liquid Glass music widget with cover ambient glow, live synced lyrics, and multi-size layouts',
+
+  // Common & States
+  LOADING: 'Connecting to library…',
+  NOT_CONFIGURED_TITLE: 'Navidrome Not Connected',
+  NOT_CONFIGURED_DESC: 'Click to set up your self-hosted server',
+  PUBLIC_MODE_LOCKED: 'Private music library hidden in public mode',
+  BTN_CONFIGURE: 'Configure',
+  BTN_OPEN_LIBRARY: 'Open Library',
+  BTN_PLAY: 'Play',
+  BTN_PAUSE: 'Pause',
+  BTN_PREV: 'Previous',
+  BTN_NEXT: 'Next',
+  BTN_STAR: 'Favorite',
+  BTN_UNSTAR: 'Unfavorite',
+  BTN_REFRESH: 'Shuffle Mix',
+  BTN_RETRY: 'Retry',
+
+  // Play Modes
+  MODE_SEQUENCE: 'Repeat All',
+  MODE_SINGLE: 'Repeat One',
+  MODE_SHUFFLE: 'Shuffle',
+
+  // Lyrics & Queue
+  TAB_LYRICS: 'Lyrics',
+  TAB_QUEUE: 'Queue',
+  LYRICS_EMPTY: 'No synced lyrics available',
+  LYRICS_INSTRUMENTAL: 'Instrumental · Enjoy the music',
+  LYRICS_LOADING: 'Loading lyrics…',
+  QUEUE_EMPTY: 'Queue is empty',
+  QUEUE_TITLE: 'Up Next',
+  QUEUE_COUNT: '{count} tracks',
+  UP_NEXT: 'Up Next',
+  NOW_PLAYING: 'Now Playing',
+  READY_TO_PLAY: 'Tap play to explore your library',
+
+  // Main Page Navigation & Views
+  NAV_NOW_PLAYING: 'Now Playing',
+  NAV_DISCOVER: 'Discover Mix',
+  NAV_STARRED: 'Favorites',
+  NAV_RECENT: 'Recently Played',
+  NAV_ALBUMS: 'Albums',
+  NAV_PLAYLISTS: 'Playlists',
+  NAV_SEARCH: 'Search',
+  SEARCH_PLACEHOLDER: 'Search songs, artists, or albums…',
+  SEARCH_EMPTY: 'No matching tracks found',
+  ALBUM_SONGS_COUNT: '{count} tracks',
+  PLAYLIST_SONGS_COUNT: '{count} tracks',
+  PLAY_ALL: 'Play All',
+  SHUFFLE_PLAY: 'Shuffle',
+  BACK_TO_LIST: 'Back',
+  NETWORK_LAN: 'LAN Direct',
+  NETWORK_WAN: 'Remote',
+  SERVER_CONNECTED: 'Connected',
+  SERVER_OFFLINE: 'Offline',
+  SETTINGS_SHORT: 'Server Settings',
+  EMPTY_STARRED: 'No favorite tracks yet',
+  EMPTY_PLAYLISTS: 'No playlists found',
+  EMPTY_ALBUMS: 'No albums found',
+  UNKNOWN_ARTIST: 'Unknown Artist',
+  UNKNOWN_ALBUM: 'Unknown Album',
+  ADDED_TO_QUEUE: 'Added to Up Next',
+  STARRED_SUCCESS: 'Added to Favorites',
+  UNSTARRED_SUCCESS: 'Removed from Favorites',
+  LOAD_FAILED: 'Failed to load library',
+
+  // Accent Themes
+  ACCENT_AURORA: 'Aurora Cyan',
+  ACCENT_VIOLET: 'Nebula Violet',
+  ACCENT_ROSE: 'Crimson Glow',
+  ACCENT_AMBER: 'Warm Amber',
+  ACCENT_GLACIER: 'Glacier Blue',
+
+  // Audio Quality
+  QUALITY_RAW: 'Original / Lossless (Raw)',
+  QUALITY_320: 'High (MP3 320 kbps)',
+  QUALITY_192: 'Balanced (Opus 192 kbps)',
+  QUALITY_128: 'Data Saver (Opus 128 kbps)',
+
+  // Config Page
+  CONFIG_TITLE: 'Navidrome Music Settings',
+  CONFIG_SUBTITLE: 'Connect your self-hosted Navidrome server and customize the Liquid Glass player',
+  CONFIG_SECTION_SERVER: 'Navidrome Server Connection',
+  CONFIG_SERVER_URL: 'Server URL (Public / Default)',
+  CONFIG_SERVER_URL_PLACEHOLDER: 'e.g. https://music.example.com:4533',
+  CONFIG_SERVER_URL_HINT: 'Use HTTPS if Sun-Panel is served over HTTPS to avoid mixed-content audio blocking',
+  CONFIG_LAN_URL: 'LAN URL (Optional, auto-switches with Sun-Panel LAN/WAN mode)',
+  CONFIG_LAN_URL_PLACEHOLDER: 'e.g. http://192.168.1.10:4533',
+  CONFIG_USERNAME: 'Username',
+  CONFIG_USERNAME_PLACEHOLDER: 'Navidrome username',
+  CONFIG_PASSWORD: 'Password',
+  CONFIG_PASSWORD_PLACEHOLDER: 'Navidrome password (salted MD5 token auth)',
+  CONFIG_QUALITY: 'Streaming Quality',
+  CONFIG_TEST_CONN: 'Test Connection',
+  CONFIG_TESTING: 'Testing…',
+  CONFIG_TEST_OK: 'Connected: {type} {version} (OpenSubsonic lyrics: {lyrics})',
+  CONFIG_TEST_FAIL: 'Connection failed: {error}',
+  CONFIG_YES: 'Enabled',
+  CONFIG_NO: 'Basic',
+  CONFIG_ERR_REQUIRED: 'Please enter server URL, username, and password',
+
+  CONFIG_SECTION_APPEARANCE: 'Liquid Glass Appearance',
+  CONFIG_USE_SYSTEM_BG: 'Transparent glass (blend with Sun-Panel wallpaper)',
+  CONFIG_COVER_GLOW: 'Cover ambient fluid glow (dynamic color from album art)',
+  CONFIG_GLOW_INTENSITY: 'Glow Intensity',
+  CONFIG_GLOW_SOFT: 'Soft & Airy',
+  CONFIG_GLOW_VIVID: 'Vivid & Deep',
+  CONFIG_ACCENT_COLOR: 'Accent Tint',
+  CONFIG_DEFAULT_PANEL: '2x4 Right Panel Default View',
+  CONFIG_PANEL_LYRICS: 'Live Synced Lyrics',
+  CONFIG_PANEL_QUEUE: 'Up-Next Queue',
+  CONFIG_SHOW_QUALITY: 'Show Audio Quality Badge (FLAC / Bitrate)',
+  CONFIG_OPEN_PLAYER: 'Open Music Library',
+  CONFIG_BTN_SAVE: 'Save Settings',
+  CONFIG_BTN_CREATE: 'Add to Panel',
+  CONFIG_SAVED_TOAST: 'Settings saved',
+}

@@ -1,0 +1,130 @@
+/* eslint-disable semi */
+/**
+ * 简体中文语言包
+ */
+
+export default {
+  // 应用基础信息
+  APP_NAME: 'Navidrome 音乐',
+  APP_DESCRIPTION: '高颜值流体毛玻璃 Navidrome 音乐播放器，支持逐行同步歌词、封面流光氛围与全尺寸桌面小部件',
+  NETWORK_DESCRIPTION: '仅连接用户自行配置的自建 Navidrome / OpenSubsonic 音乐服务器，不访问任何第三方服务',
+
+  // 小部件信息
+  WIDGET_NAME: 'Navidrome 流体音乐',
+  WIDGET_DESCRIPTION: '流体毛玻璃音乐播放器，支持封面氛围光、实时滚动歌词、待播列表与全尺寸自适应',
+
+  // 通用与状态
+  LOADING: '正在连接曲库…',
+  NOT_CONFIGURED_TITLE: '尚未连接 Navidrome',
+  NOT_CONFIGURED_DESC: '点击配置自建服务器地址与账号',
+  PUBLIC_MODE_LOCKED: '公开模式下已隐藏私密音乐库',
+  BTN_CONFIGURE: '前往配置',
+  BTN_OPEN_LIBRARY: '打开曲库',
+  BTN_PLAY: '播放',
+  BTN_PAUSE: '暂停',
+  BTN_PREV: '上一曲',
+  BTN_NEXT: '下一曲',
+  BTN_STAR: '喜欢',
+  BTN_UNSTAR: '取消喜欢',
+  BTN_REFRESH: '换一批',
+  BTN_RETRY: '重试',
+
+  // 播放模式
+  MODE_SEQUENCE: '顺序循环',
+  MODE_SINGLE: '单曲循环',
+  MODE_SHUFFLE: '随机播放',
+
+  // 歌词与队列
+  TAB_LYRICS: '歌词',
+  TAB_QUEUE: '队列',
+  LYRICS_EMPTY: '暂无同步歌词',
+  LYRICS_INSTRUMENTAL: '纯音乐 · 静享旋律',
+  LYRICS_LOADING: '正在加载歌词…',
+  QUEUE_EMPTY: '待播队列为空',
+  QUEUE_TITLE: '待播队列',
+  QUEUE_COUNT: '{count} 首',
+  UP_NEXT: '接下来播放',
+  NOW_PLAYING: '正在播放',
+  READY_TO_PLAY: '轻点播放，漫游你的私人曲库',
+
+  // 主页面侧边栏与视图
+  NAV_NOW_PLAYING: '沉浸播放',
+  NAV_DISCOVER: '随机漫游',
+  NAV_STARRED: '我的喜欢',
+  NAV_RECENT: '最近常听',
+  NAV_ALBUMS: '专辑墙',
+  NAV_PLAYLISTS: '我的歌单',
+  NAV_SEARCH: '搜索曲库',
+  SEARCH_PLACEHOLDER: '搜索歌曲、歌手或专辑…',
+  SEARCH_EMPTY: '未找到匹配的音乐',
+  ALBUM_SONGS_COUNT: '{count} 首歌曲',
+  PLAYLIST_SONGS_COUNT: '{count} 首',
+  PLAY_ALL: '播放全部',
+  SHUFFLE_PLAY: '随机播放',
+  BACK_TO_LIST: '返回列表',
+  NETWORK_LAN: '内网直连',
+  NETWORK_WAN: '公网连接',
+  SERVER_CONNECTED: '已连接',
+  SERVER_OFFLINE: '未连接',
+  SETTINGS_SHORT: '服务器设置',
+  EMPTY_STARRED: '还没有标星收藏的歌曲',
+  EMPTY_PLAYLISTS: '服务器暂无歌单',
+  EMPTY_ALBUMS: '暂无专辑数据',
+  UNKNOWN_ARTIST: '未知歌手',
+  UNKNOWN_ALBUM: '未知专辑',
+  ADDED_TO_QUEUE: '已加入下一首播放',
+  STARRED_SUCCESS: '已加入红心收藏',
+  UNSTARRED_SUCCESS: '已取消红心收藏',
+  LOAD_FAILED: '加载曲库失败',
+
+  // 主题配色
+  ACCENT_AURORA: '极光青',
+  ACCENT_VIOLET: '星云紫',
+  ACCENT_ROSE: '绯红光',
+  ACCENT_AMBER: '琥珀金',
+  ACCENT_GLACIER: '冰川蓝',
+
+  // 音质选项
+  QUALITY_RAW: '原音直出（FLAC / 无损）',
+  QUALITY_320: '高品转码（MP3 320 kbps）',
+  QUALITY_192: '均衡转码（Opus 192 kbps）',
+  QUALITY_128: '省流转码（Opus 128 kbps）',
+
+  // 配置页
+  CONFIG_TITLE: 'Navidrome 音乐配置',
+  CONFIG_SUBTITLE: '配置自建服务器与流体毛玻璃外观，所有小部件实时共享播放状态',
+  CONFIG_SECTION_SERVER: 'Navidrome 服务器连接',
+  CONFIG_SERVER_URL: '服务器地址（公网 / 默认）',
+  CONFIG_SERVER_URL_PLACEHOLDER: '例如 https://music.example.com:4533',
+  CONFIG_SERVER_URL_HINT: '若 Sun-Panel 使用 HTTPS 访问，建议填写 HTTPS 地址以避免浏览器拦截音频播放',
+  CONFIG_LAN_URL: '内网地址（可选，自动跟随 Sun-Panel 内外网切换）',
+  CONFIG_LAN_URL_PLACEHOLDER: '例如 http://192.168.1.10:4533',
+  CONFIG_USERNAME: '用户名',
+  CONFIG_USERNAME_PLACEHOLDER: 'Navidrome 登录账号',
+  CONFIG_PASSWORD: '密码',
+  CONFIG_PASSWORD_PLACEHOLDER: 'Navidrome 登录密码（加密摘要认证，不以明文传输）',
+  CONFIG_QUALITY: '音频播放质量',
+  CONFIG_TEST_CONN: '测试连接',
+  CONFIG_TESTING: '连接测试中…',
+  CONFIG_TEST_OK: '连接成功：{type} {version}（OpenSubsonic 歌词支持：{lyrics}）',
+  CONFIG_TEST_FAIL: '连接失败：{error}',
+  CONFIG_YES: '已启用',
+  CONFIG_NO: '基础模式',
+  CONFIG_ERR_REQUIRED: '请填写完整的服务器地址、用户名和密码',
+
+  CONFIG_SECTION_APPEARANCE: '流体毛玻璃外观',
+  CONFIG_USE_SYSTEM_BG: '透明底色（融合 Sun-Panel 面板毛玻璃与壁纸）',
+  CONFIG_COVER_GLOW: '开启封面流光氛围光晕（随专辑封面动态变色）',
+  CONFIG_GLOW_INTENSITY: '流光浓郁度',
+  CONFIG_GLOW_SOFT: '柔和通透',
+  CONFIG_GLOW_VIVID: '浓郁沉浸',
+  CONFIG_ACCENT_COLOR: '主题点缀色',
+  CONFIG_DEFAULT_PANEL: '2×4 卡片右侧默认视图',
+  CONFIG_PANEL_LYRICS: '实时滚动歌词',
+  CONFIG_PANEL_QUEUE: '待播队列',
+  CONFIG_SHOW_QUALITY: '显示音质徽标（FLAC / 采样率）',
+  CONFIG_OPEN_PLAYER: '打开沉浸音乐库',
+  CONFIG_BTN_SAVE: '保存配置',
+  CONFIG_BTN_CREATE: '添加到面板',
+  CONFIG_SAVED_TOAST: '配置已保存',
+}
