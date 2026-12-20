@@ -784,7 +784,7 @@ export class NavidromeMainPage extends SunPanelPageElement {
     const progress = (duration || currentTrack?.duration)
       ? Math.max(0, Math.min(100, (currentTime / (duration || currentTrack.duration)) * 100))
       : 0;
-    const isLan = this.spCtx?.networkMode === 'lan' && Boolean(this.playerState.serverConfig?.lanUrl);
+    const isLan = String(this.spCtx?.networkMode || '').toLowerCase() === 'lan' && Boolean(this.playerState.serverConfig?.lanUrl);
 
     return html`
       <div

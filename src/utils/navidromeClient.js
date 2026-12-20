@@ -27,7 +27,7 @@ export function resolveServerUrl(serverConfig, spCtx) {
   if (!serverConfig) return '';
   const wanUrl = normalizeBaseUrl(serverConfig.serverUrl);
   const lanUrl = normalizeBaseUrl(serverConfig.lanUrl);
-  const mode = spCtx?.networkMode || 'wan';
+  const mode = String(spCtx?.networkMode || 'wan').toLowerCase();
   if (mode === 'lan' && lanUrl) {
     return lanUrl;
   }
