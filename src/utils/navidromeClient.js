@@ -66,7 +66,7 @@ function buildRestUrl(baseUrl, endpoint, params) {
 }
 
 /**
- * 解析 Sun-Panel network.request 或原生 fetch 的返回内容
+ * 解析 Sun-Panel network.request 的返回内容
  */
 function parseJsonPayload(raw) {
   if (!raw) return null;
@@ -99,28 +99,19 @@ export async function subsonicRequest(spCtx, serverConfig, endpoint, extraParams
   };
   const targetUrl = buildRestUrl(baseUrl, endpoint, params);
 
-  let payload = null;
-  if (spCtx?.api?.network?.request) {
-    const res = await spCtx.api.network.request({
-      request: {
-        targetUrl,
-        method: 'GET',
-        headers: {
-          Accept: 'application/json',
-        },
-      },
-    });
-    payload = parseJsonPayload(res);
-  } else {
-    const resp = await fetch(targetUrl, {
-      method: 'GET',
-      headers: { Accept: 'application/json' },
-    });
-    if (!resp.ok) {
-      throw new Error(`HTTP ${resp.status}`);
-    }
-    payload = await resp.json();
+  if (!spCtx?.api?.network?.request) {
+    throw new Error('network.request API is unavailable');
   }
+  const res = await spCtx.api.network.request({
+    request: {
+      targetUrl,
+      method: 'GET',
+      headers: {
+        Accept: 'application/json',
+      },
+    },
+  });
+  const payload = parseJsonPayload(res);
 
   const sub = payload?.['subsonic-response'];
   if (!sub) {
