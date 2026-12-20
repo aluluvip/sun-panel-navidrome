@@ -34,6 +34,52 @@ export function resolveServerUrl(serverConfig, spCtx) {
   return wanUrl || lanUrl;
 }
 
+/**
+ * 浏览器直连媒体（封面 / 音频流）使用的备选地址：公网与内网地址都已配置且不同时才存在
+ */
+function getAlternateUrl(serverConfig, primary) {
+  const wanUrl = normalizeBaseUrl(serverConfig?.serverUrl);
+  const lanUrl = normalizeBaseUrl(serverConfig?.lanUrl);
+  if (!wanUrl || !lanUrl || wanUrl === lanUrl) return '';
+  return primary === lanUrl ? wanUrl : lanUrl;
+}
+
+let mediaFailover = false;
+
+export function hasMediaAlternate(serverConfig, spCtx) {
+  return Boolean(getAlternateUrl(serverConfig, resolveServerUrl(serverConfig, spCtx)));
+}
+
+/**
+ * 切换/重置媒体直连地址的故障转移状态（音频加载失败时改用另一个地址）
+ */
+export function setMediaFailover(active) {
+  mediaFailover = Boolean(active);
+}
+
+export function isMediaFailover() {
+  return mediaFailover;
+}
+
+/**
+ * 浏览器直连媒体地址：
+ * - 接口请求由 Sun-Panel 服务端代理，可以走内网地址；
+ * - 封面与音频由浏览器直接加载，若页面是 https 而地址是 http（混合内容会被拦截），
+ *   且存在另一个 https 地址，则自动改用 https 地址；
+ * - 音频加载失败后，会切换到另一个地址重试。
+ */
+export function resolveMediaUrl(serverConfig, spCtx) {
+  const primary = resolveServerUrl(serverConfig, spCtx);
+  const alt = getAlternateUrl(serverConfig, primary);
+  if (!alt) return primary;
+  const pageIsHttps = globalThis.location?.protocol === 'https:';
+  const blocked = (u) => pageIsHttps && /^http:\/\//i.test(u);
+  let chosen = mediaFailover ? alt : primary;
+  const other = chosen === primary ? alt : primary;
+  if (blocked(chosen) && !blocked(other)) chosen = other;
+  return chosen;
+}
+
 export function isServerConfigured(serverConfig) {
   if (!serverConfig) return false;
   const hasUrl = Boolean(normalizeBaseUrl(serverConfig.serverUrl) || normalizeBaseUrl(serverConfig.lanUrl));
@@ -129,7 +175,7 @@ export async function subsonicRequest(spCtx, serverConfig, endpoint, extraParams
  */
 export function getCoverArtUrl(serverConfig, spCtx, coverArtId, size = 360) {
   if (!coverArtId || !isServerConfigured(serverConfig)) return '';
-  const baseUrl = resolveServerUrl(serverConfig, spCtx);
+  const baseUrl = resolveMediaUrl(serverConfig, spCtx);
   if (!baseUrl) return '';
   const auth = buildAuthParams(serverConfig, true);
   delete auth.f;
@@ -145,7 +191,7 @@ export function getCoverArtUrl(serverConfig, spCtx, coverArtId, size = 360) {
  */
 export function getStreamUrl(serverConfig, spCtx, songId, quality = 'raw') {
   if (!songId || !isServerConfigured(serverConfig)) return '';
-  const baseUrl = resolveServerUrl(serverConfig, spCtx);
+  const baseUrl = resolveMediaUrl(serverConfig, spCtx);
   if (!baseUrl) return '';
   const auth = buildAuthParams(serverConfig, true);
   delete auth.f;

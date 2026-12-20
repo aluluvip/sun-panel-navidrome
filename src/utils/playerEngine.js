@@ -8,7 +8,10 @@
 import {
   getCoverArtUrl,
   getStreamUrl,
+  hasMediaAlternate,
+  isMediaFailover,
   isServerConfigured,
+  setMediaFailover,
   navidromeApi,
 } from './navidromeClient.js';
 import {
@@ -57,6 +60,7 @@ class NavidromePlayerEngine {
     this._scrobbledSongId = null;
     this._loadedTrackId = null;
     this._lastTimeNotify = 0;
+    this._failoverTrackId = null;
 
     this._state = {
       initialized: false,
@@ -162,6 +166,7 @@ class NavidromePlayerEngine {
     });
 
     audio.addEventListener('error', () => {
+      if (this._tryMediaFailover()) return;
       this._setState({
         isPlaying: false,
         isBuffering: false,
@@ -172,6 +177,37 @@ class NavidromePlayerEngine {
 
   getState() {
     return this._state;
+  }
+
+  /**
+   * 音频加载失败时，改用另一个服务器地址（公网/内网）重试一次
+   */
+  _tryMediaFailover() {
+    const track = this._state.currentTrack;
+    if (!track?.id || !this._audio?.getAttribute('src')) return false;
+    if (this._failoverTrackId === track.id) return false;
+    if (!hasMediaAlternate(this._state.serverConfig, this._spCtx)) return false;
+
+    this._failoverTrackId = track.id;
+    setMediaFailover(!isMediaFailover());
+    const resumeAt = this._audio.currentTime || 0;
+    const coverUrl = getCoverArtUrl(this._state.serverConfig, this._spCtx, track.coverArt, 480);
+    const streamUrl = getStreamUrl(
+      this._state.serverConfig,
+      this._spCtx,
+      track.id,
+      this._state.serverConfig.quality,
+    );
+    this._setState({ coverUrl, isBuffering: true, error: '' });
+    this._audio.src = streamUrl;
+    this._audio.load();
+    if (resumeAt > 0) {
+      this._audio.currentTime = resumeAt;
+    }
+    this._audio.play().catch(() => {
+      this._setState({ isPlaying: false, isBuffering: false });
+    });
+    return true;
   }
 
   subscribe(listener) {
@@ -263,6 +299,11 @@ class NavidromePlayerEngine {
     const prevKey = `${this._state.serverConfig.serverUrl}|${this._state.serverConfig.lanUrl}|${this._state.serverConfig.username}|${this._state.serverConfig.password}`;
     const nextKey = `${newConfig.serverUrl}|${newConfig.lanUrl}|${newConfig.username}|${newConfig.password}`;
     const configured = isServerConfigured(newConfig);
+
+    if (prevKey !== nextKey) {
+      setMediaFailover(false);
+      this._failoverTrackId = null;
+    }
 
     this._setState({
       serverConfig: newConfig,
